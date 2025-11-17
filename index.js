@@ -1,17 +1,21 @@
 import mongoose from "mongoose";
 
-async function dbConnection(){
-   await mongoose.connect("mongodb://localhost:27017/demoDB");
-   const schema = mongoose.Schema({
-    name:String,
-    email: String,
-    age: Number
-   })
-   const studentModel = mongoose.model('students', schema);
-   const result = await studentModel.find();
-   console.log(result);
-   
+import express from "express";
+import studntsModel from "./model/studentModel.js";
+
+const app = express();
+await mongoose.connect("mongodb://localhost:27017/demoDB").then(()=>{
+    console.log("____________connected______");
+    
+})
 
 
-}
-dbConnection()
+app.get("/", async(req,res)=> {
+
+    const studentData = await studntsModel.find()
+
+    res.send(studentData)
+})
+
+app.listen(3200);
+
